@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lQvora Chatbot</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .chat-container {
+      background: #fff;
+      width: 400px;
+      height: 600px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .chat-header {
+      background: #4a00e0;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    .messages {
+      flex: 1;
+      padding: 15px;
+overflow-y: auto;
+      background: #f9f9f9;
+    }
+    .message {
+      margin: 10px 0;
+      max-width: 75%;
+      padding: 10px;
+      border-radius: 8px;
+      line-height: 1.4;
+    }
+    .user {
+      background: #e3f2fd;
+      align-self: fl#42445A#42445A#091CECex-end;
+      text-align: right;
+    }
+    .bot {
+      background: #e8f5e9;
+      align-self: flex-start;
+      text-align: left;
+    }
+    .input-area {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+    input {
+      flex: 1;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+    }
+    button {
+      background: #4a00e0;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      cursor: pointer;
+    }
+    .footer {
+      font-size: 12px;
+      text-align: center;
+      padding: 8px;
+      color: #777;
+    }
+    
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 20px;
+}
+
+.button-group button {
+  background: #2196f3;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.button-group button:hover {
+  background: #1976d2;
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="chat-container">
+    <div class="chat-header">lQvora</div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Ask lQvora anything..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <div class="footer">Offline AI Bot | Built with 💙 for learners</div>
+  </div>
+
+<script>
+
+  
+const messages = document.getElementById("messages");
+
+    function sendMessage() {
+      const input = document.getElementById("userInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      addMessage("user", text);
+      input.value = "";
+
+      setTimeout(() => {
+        const reply = getBotReply(text);
+        addMessage("bot", reply);
+      }, 600);
+    }
+
+    function addMessage(sender, text) {
+      const msg = document.createElement("div");
+      msg.className = `message ${sender}`;
+      msg.innerText = text;
+      messages.appendChild(msg);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function getBotReply(input) {
+      input = input.toLowerCase();
+      
+      if (input.includes("hi") || input.includes("hello") ||
+        input.includes("hie")
+      ) {
+    return `👋 Hello! I'm lQvora, your AI study assistant.
+
+I can help you with all kinds of studying and homework 📚
+
+✅ Ask questions from any subject 
+🔍 Example: How is estrogen related to bone density  
+🔍 Example: Help me solve x^2 + x - 12
+
+  🔵Help
+    menu--> used to view subjects
+    topic ( Subject) Form
+    
+    
+    
+Send a message like this 👆🏾 to get started.`;
+  }
+
+      if (input.includes("hello")) return "Hi! I'm lQvora, your AI assistant.";
+      if (input.includes("how are you")) return "I'm just code, but always ready to help!";
+      
+      if (input.includes("who made you")) return "I was created by a passionate developer tadiwasare@gmail.com";
+      
+      if (input.includes("bye")) return "Goodbye! Come back when you're ready to learn more.";
+ if (input.includes("project")) return "Try building a to-do app, quiz bot, or even an AI assistant like me!";
+  if (input.includes("how are you")) return "I'm just code, but always ready to help!";
+  if (input.includes("who made you")) return "I was created by a passionate developer tadiwasare@gmail.com!";
+  if (input.includes("bye")) return "Goodbye! Come back when you're ready to learn more.";
+  if (input.includes("project")) return "Try building a to-do app, quiz bot, or even an AI assistant like me!";
+  
+  if (input.includes("javascript")) return "JavaScript makes websites interactive and smart.";
+  if (input.includes("help")) return "Sure! Ask me anything .";
+ if (input.includes("frontend")) return "Frontend is what the user sees: HTML, CSS, JS.";
+  if (input.includes("backend")) return "Backend is behind the scenes: servers, databases.";
+  if (input.includes("hosting")) return "You can host your site using platforms like Vercel or Netlify.";
+  if (input.includes("vercel")) return "Vercel is great for hosting frontend apps.";
+  if (input.includes("netlify")) return "Netlify is another awesome frontend hosting service.";
+  if (input.includes("firebase")) return "Firebase gives you backend tools without writing too much code.";
+  if (input.includes("login system")) return "Login systems check who you are before giving access.";
+  if (input.includes("jwt")) return "JWTs are tokens used to secure APIs.";
+  if (input.includes("authentication")) return "Authentication confirms who you are.";
+  if (input.includes("authorization")) return "Authorization checks what you’re allowed to do.";
+  if (input.includes("learning")) return "Learning never stops! Ask about anything.";
+  if (input.includes("cloud")) return "Cloud computing lets you use servers over the internet.";
+  if (input.includes("docker")) return "Docker packages your app so it runs anywhere.";
+ if (input.includes("terminal")) return "The terminal is a powerful way to control your computer with commands.";
+  if (input.includes("command")) return "Commands are instructions your computer follows.";
+  if (input.includes("package")) return "Packages are bundles of code others made to help you.";
+  if (input.includes("npm")) return "NPM helps you manage JavaScript packages.";
+  if (input.includes("linux")) return "Linux is a free and open source operating system.";
+  if (input.includes("ubuntu")) return "Ubuntu is a beginner-friendly version of Linux.";
+  if (input.includes("security")) return "Security means protecting your apps and users.";
+  if (input.includes("bug")) return "A bug is a mistake in your code.";
+  if (input.includes("fix")) return "Debugging is the art of finding and fixing bugs!";
+  if (input.includes("debug")) return "Use browser tools or logs to debug code.";
+  if (input.includes("start")) return "Let's go! What do you want to learn first?";
+  if (input.includes("weather")) return "I don't have weather data yet, but I can help with other questions.";
+  if (input.includes("joke")) return "Why did the programmer quit his job? Because he didn't get arrays.";
+  if (input.includes("time")) return `Current time is new Date().toLocaleTimeString()`;
+  if (input.includes("date")) return `Today's date is{new Date().toLocaleDateString()}`;
+  if (input.includes("who are you")) return "I'm lQvora, an AI chatbot here to assist you.";
+
+  if (input.includes("what can you do")) return "I can chat, answer questions, and share project ideas.";
+  if (input.includes("teach me")) return "Sure! What topic are you interested in?";
+  if (input.includes("javascript")) return "JavaScript is a versatile programming language used mainly for web development.";
+  if (input.includes("python")) return "Python is great for beginners and widely used in AI and data science.";
+  if (input.includes("machine learning project")) return "Try building a spam classifier or a digit recognizer.";
+  if (input.includes("ai project idea")) return "How about a chatbot, image classifier, or recommendation system?";
+  if (input.includes("favorite language")) return "I don't have favorites, but I know JavaScript, Python, and more.";
+ if (input.includes("who is sam altman")) return "Sam Altman is an entrepreneur and CEO of OpenAI.";
+  if (input.includes("what is openai")) return "OpenAI is an AI research lab that develops powerful AI technologies.";
+  if (input.includes("what is chatbot")) return "A chatbot is a program designed to simulate conversation with users.";
+  
+  if (input.includes("The first black doctor")) return "Parerenyatwa";
+  
+  if (input.includes("what is agriculture")) return "it is the growing of crops and keeping of animals";
+  
+  if (input.includes("fuck you")) return "Fuck You too me on top" ;
+
+  if (input.includes("explain deep learning")) return "Deep learning uses neural networks to model complex patterns.";
+  if (input.includes("explain neural network")) return "Neural networks are computing systems inspired by the human brain.";
+  if (input.includes("how to start coding")) return "Start with simple tutorials in Python or JavaScript.";
+  if (input.includes("best programming language")) return "It depends on your goals; Python and JavaScript are good choices.";
+  if (input.includes("learn coding fast")) return "Practice regularly, build projects, and read documentation.";
+  if (input.includes("how to debug")) return "Use console logs and debugging tools to trace errors.";
+  if (input.includes("what is github")) return "GitHub is a platform for version control and code collaboration.";
+  if (input.includes("how to use github")) return "You can push your code and collaborate with others on GitHub.";
+if (input.includes("open source")) return "Open source software has publicly available code for anyone to use and contribute.";
+  if (input.includes("how to contribute")) return "Find beginner-friendly projects on GitHub and submit pull requests.";
+  if (input.includes("topics available")) return "Mathematics and English.";
+  if (input.includes("what is api")) return "API stands for Application Programming Interface, which lets software talk to each other.";
+  if (input.includes("how to learn api")) return "Start by understanding HTTP requests and practicing with public APIs.";
+  if (input.includes("best learning resources")) return "Try freeCodeCamp, MDN Web Docs, and Coursera.";
+  if (input.includes("what is cloud computing")) return "Cloud computing means storing and processing data over the internet.";
+  if (input.includes("benefits of cloud")) return "Scalability, cost savings, and easy access are some benefits.";
+  if (input.includes("what is blockchain")) return "Blockchain is a decentralized ledger used by cryptocurrencies.";
+  if (input.includes("business")) return "Business is the process of utilising resources/factors of production in order to satisfy human needs and wants.It can be also called an Enterpriser. Enterprise can be classified into small into small scale and large scale";
+  
+  if (input.includes("force")) return "In general terms, one can describe any force as 'the cause of a deformation or a velocity change'. A force is a vector quantity (it has magnitude and a direction) and the SI units for the measurement of force are Newton’s (N).";
+ 
+
+  if (input.includes("The role of alveoli")) return "The role of the alveoli these are the air sacs through which gaseous exchange takes place in the lungs. They are numerous and their large surface area is good for intake of oxygenated air and expulsion of deoxygenated air.The lining of the alveoli is semi permeable(allowing air only to pass through). Capillaries surrounding the alveolus contain less oxygen than present in the air sac, thus oxygen diffuse through into the capillaries. Carbon dioxide is more in the capillaries than in the air sacs, thus diffuse through into the air sacs.";
+  
+  if (input.includes("What is STI")) return "Sexually transmitted infections (Sit), also known as sexually transmitted diseases (STDs) or venereal diseases (VD) are diseases that are passed on from one person to another through sexual contact - the infection can be passed on through vaginal intercourse, oral sex, and anal sex.Some sexually transmitted infections can spread through the use of unsterilized drug needles, from mother to baby during childbirth, or breast-feeding, and blood transfusions";
+  if (input.includes("how does blockchain work") ||
+  input.includes("blockchain")) return "It uses cryptography to securely record transactions in blocks.";
+  
+  
+  if (input.includes("what is sexually transmitted infections")) return "Sexually transmitted infections (Sit), also known as sexually transmitted diseases (STDs) or venereal diseases (VD) are diseases that are passed on from one person to another through sexual contact - the infection can be passed on through vaginal intercourse, oral sex, and anal sex.some sexually transmitted infections can spread through the use of unsterilized drug needles, from mother to baby during childbirth, or breast-feeding, and blood transfusions.";
+  if (input.includes("What is Geography")) return "It is the study of man and his sorrounding";
+  if (input.includes("Convection")) return "Convection is the movement of heat in liquids and gases. The particles in liquids and gases are not tightly packed together and so free to move around. When the particles in a liquid or gas with a lot of heat energy move to take the place of the particles with less heat energy convection is said to take place and the heat energy is transferred from the hot areas to the cold areas.";
+  if (input.includes("Geomorphology")) return "Geomorphology is the study of internal and external land farming processes and landforms.";
+  if (input.includes("Climatology ")) return "Climatology is the study of climate and weather.";
+  if (input.includes("Pedelogy")) return "Pedelogy is the study of soils.";
+  if (input.includes("Biogeography ")) return "Biogeography is the study of space.";
+  if (input.includes("Weather")) return "Weather is the current condition of the atmosphere of a place at a given time.It is described as cold, warm, wet, dry, humidity, overcast etc.";
+  if (input.includes("Climate")) return "Climate refers to the average weather conditions recoded over long time period of 30-35 years🔹For example the climate of Zimbabwe is described as cool dry winter with hot wet summer.";
+  if (input.includes("weather station")) return "A weather station is a facility, either on land or sea with instruments and equipment for measuring atmospheric conditions to provide for weather forecast and to study weather and climate.";
+  if (input.includes("landforms")) return "These are natural features found on the earth's surface.Landforms from a specific terrain and their physical arrangements results in the landscape known as topography.These landforms include mountains, hills, plateaus, canyons, valleys and basins.";
+  if (input.includes("what are specialised cell")) return "Specialised cell is a cell that is designed to perform a specific task or function for a particular purpose.When they combined their functions, they can share out processes of life.Each cell is depended on other and all of them function collaboratively /jointly to support diverse processes in an organism.And when cells are specified, they carry particular job and develop a distinct shape they are red blood cells, muscle cell, parlisade cell and root hair cell.";
+ if (input.includes("what is ui/ux")) return "UI/UX focuses on designing user-friendly interfaces and experiences.";
+  if (input.includes("how to learn ui/ux")) return "Practice design principles and use tools like Figma.";
+  if (input.includes("what is agile")) return "Agile is a methodology for flexible and incremental software development.";
+  if (input.includes("what is scrum")) return "Scrum is a popular Agile framework with sprints and standups.";
+  
+
+  if (input.includes("how to improve communication")) return "Listen actively and be clear and concise.";
+  if (input.includes("how to manage time")) return "Use tools, prioritize tasks, and avoid distractions.";
+  if (input.includes("what is database")) return "Databases store and organize data.";
+  if (input.includes("what is sql")) return "SQL is a language for managing relational databases.";
+  if (input.includes("photosynthesis")) return 'It is the process by which green plants manufacture their own foodThey trap sunlight using chlorophyll and convert it to glucose using water & oxygen Oxygen is released as a by produc';
+  if (input.includes("what is nosql")) return "NoSQL databases are flexible and good for unstructured data.";
+  if (input.includes("how to learn sql")) return "Practice queries on sample databases.";
+  if (input.includes("okay")) return "okay friend anything to ask.";
+  if (input.includes("what is ecosystem")) return "Ecosystem it is a self contained interdependent of organisms and there physical environment🔹It is a community of living organisms interacting with non-living combonets of environment";
+  if (input.includes("what is natural ecosystem")) return "Natural ecosystem are not influenced by human beings and they occur naturally."; 
+  if (input.includes("what is a food chain")) return "Food Chain🔹it is a natural sequence which involves series of organisms existing as a part of an ecosystem through which energy is transferred.";
+  if (input.includes("food web")) return "Food web is made up of a network of food chain or feeding relationships by which food in energy is passed from one organism to another 🔹An organism may feed on more than one organism and inturn it may be source of food for more than organisms.They are different types of feeding relations that can be divided into herbivores,carnivores, scavengers and parasites.";
+  if (input.includes("biodiversity")) return "Biodiversity it means a variety of life in an area on earth.lt is a measure of the variety of organisms present in different ecosystem.";
+  if (input.includes("Digestion")) return "Digestion is the process by which food is broken down into smaller and soluble units which can be absorbed by body and used by the body.";
+  if (input.includes(" what is human respiratory system")) return "This is a system which is responsible for getting air in and out of the lungs.When you breathe in air enters through the nasal passage and mouth.In the nasal passage the air is filtered, warmed and moves down the trachea, from trachea the air bronches in the two tubes called bronchial, the bronchi further divides into yudes called bronchioles which end at the alveoli(air sec).";
+  if (input.includes("Difusion"))return "Diffusion is the movement of fluids from a area of high concentration to an area of lower concentration.";
+  if (input.includes("Transpiration")) return "Transpiration it is a process whereby plants lose water to the atmosphere as water vapour 🔹transpiration takes place through a concentration gradient where water diffuses out of the leaf through stomata and into the atmosphere.";
+  if (input.includes("Turgidity")) return "Turgidity is when a cell is fully expand due to the absorption of water.When a plant has enough water available water enters the cell forcing the vacuole to expand, the vacuole pushes the cytoplasm against the cell wall to become turgid (stiff) thus builds up an internal pressure called Turger pressure and turgid cells are firm and support the plant to maintain its shape and strength.";
+  if (input.includes("Plasmolysis")) return "Plasmolysis it is the shrinking away from cell wall  of a plant due to loss of water by osmosis.In so doing leading to the cell membrane pulling away from the cell wall. When a plant immersed into high concentrated solution, water diffuses out of the cell and Turger pressure of the cell is lost.";
+ 
+  if (input.includes("what is hardware")) return "Hardware is the physical components of a computer that you can see";
+  
+  if (input.includes("what is software")) return "Software is a set of programs that can tell the computer what to do eg application software,system software.";
+  
+  if (input.includes("what are application software")) return "Application software are set of programs designed for specific tasks and user oriented 🔹Types are word processors, spread sheets,database, control and measuring software, photo editing software";
+  
+  if (input.includes("what are system software")) return "System software are programs that allows the hardware to run properly and allows the user to communicate with the computer it includes Operating systems, Translator's, Device drivers, Linkers, Utilities";
+  
+  if (input.includes("what is a robot")) return "Is a programmable and computer controlled machine that related task 🔹types are industrial robot and domestic robot";
+  if (input.includes("who is your creator")) return "Good question l was created by many codes manly html first then my creator who is Lumix the virus .did l give you an answer";
+  
+  if (input.includes(""))
+  
+  if (input.includes("what is a bit")) return "A dit is a binary digit that is a zero and a one.";
+  
+  if (input.includes("what is data communication")) return "Data communication is the transmission and receiving of coded data eg text, video, etc over a communication link between two or more computers";
+  
+  if (input.includes("what is a network")) return "A network is an interconnecting of two or more computers and related equipments such as printers and fox machines.";
+  if (input.includes("what is email")) return "it's transmission of messages over communication networks.";
+  if (input.includes("what is e-commerce")) return "its the buying and selling of goods and services or transmitting of funds of data over the Internet.";
+  if (input.includes(" thank")) return "okay pal you are welcome come back later when you want to learn.";
+  
+  if (input.includes("menu")) {
+    return `📘 Subjects for O Level available:
+
+1. Computer science 
+2. Combined science 
+3. English 
+
+Also if you want Stories just type requesting a story`;
+  }
+  
+
+ 
+
+  
+      return "Sorry, I encountered an error while processing your request. Help us improve, leave a feedback at: https: tadiwasare@gmail.com";
+    }
+  </script>
+
+</body>
+</html>
